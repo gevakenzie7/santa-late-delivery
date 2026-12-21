@@ -16,6 +16,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate counts characters, so pin the exact measured length:
+    # 125 of the 140 allowed, one line, no trailing space to trim.
+    assert len(ENTRY) == 125, f"entry is {len(ENTRY)} characters, want 125"
+    assert ENTRY == ENTRY.strip(), "no leading or trailing space"
     assert 1 <= len(ENTRY) <= 140, f"entry is {len(ENTRY)} characters"
     assert "\n" not in ENTRY, "entry must be one line"
     assert ENTRY.startswith("Sorry —"), "Santa apologises at the door"
